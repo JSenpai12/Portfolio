@@ -76,6 +76,7 @@
     <!-- ==============================
          Hero section
     =============================== -->
+
     <section class="hero section-shell" id="home">
 
       <!-- Background image carousel -->
@@ -106,8 +107,8 @@
         </h1>
 
         <p class="hero-description">
-            Hey, I'm Jhon Mekier — a developer who enjoys exploring ideas, solving real-world problems, 
-            and building things that are meant to be used.
+          Hey, I'm Jhon Mekier — a developer who enjoys exploring ideas, solving real-world problems,
+          and building things that are meant to be used.
         </p>
 
         <!-- Hero buttons -->
@@ -147,18 +148,26 @@
 
       </div>
 
-      <!-- Hero carousel controls -->
+      <!-- Profile picture: right side of hero -->
+      <div class="hero-profile">
+        <img
+          src="images/profile.png"
+          alt="Jhon Mekier's profile picture"
+        >
+      </div>
+
+      <!-- Previous arrow: far left -->
+      <button
+        class="hero-arrow hero-arrow-prev"
+        id="prevHero"
+        aria-label="Previous image"
+      >
+        ←
+      </button>
+
+      <!-- Carousel indicators: bottom center -->
       <div class="hero-controls">
 
-        <button
-          class="hero-arrow"
-          id="prevHero"
-          aria-label="Previous image"
-        >
-          ←
-        </button>
-
-        <!-- Slide indicators -->
         <div class="hero-indicators">
 
           <button
@@ -181,23 +190,22 @@
 
         </div>
 
-        <button
-          class="hero-arrow"
-          id="nextHero"
-          aria-label="Next image"
-        >
-          →
-        </button>
-
-        <!-- Current slide number -->
         <span class="hero-slide-number">
           01 / 03
         </span>
 
       </div>
 
-    </section>
+      <!-- Next arrow: far right -->
+      <button
+        class="hero-arrow hero-arrow-next"
+        id="nextHero"
+        aria-label="Next image"
+      >
+        →
+      </button>
 
+    </section>
 
     <!-- ==============================
          About section
@@ -206,22 +214,6 @@
 
       <!-- About layout: Profile image and introduction -->
       <div class="about-layout">
-
-        <!-- Profile picture -->
-        <div class="about-profile">
-
-          <video
-            class="profile-image"
-            autoplay
-            muted
-            loop
-            playsinline
-          >
-            <source src="videos/profile.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-
-        </div>
 
         <!-- About text and supporting image -->
         <div class="about-main">

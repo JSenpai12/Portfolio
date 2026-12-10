@@ -208,6 +208,7 @@ button {
 
   width: min(1160px, calc(100% - 64px));
   margin-inline: auto;
+  padding-right: clamp(280px, 30vw, 400px);
 }
 
 .eyebrow,
@@ -375,16 +376,25 @@ p {
 .hero-controls {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
 
-  position: relative;
-  z-index: 2;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
 
-  width: min(1160px, calc(100% - 64px));
-  margin: 40px auto 0;
+  width: auto;
+  margin: 0;
 }
 
 .hero-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  transform: translateY(-50%);
+
   width: 42px;
   height: 42px;
 
@@ -402,6 +412,14 @@ p {
   transition:
     background .25s,
     color .25s;
+}
+
+.hero-arrow-prev {
+  left: 24px;
+}
+
+.hero-arrow-next {
+  right: 24px;
 }
 
 .hero-arrow:hover {
@@ -1239,6 +1257,16 @@ p {
   .hero-controls {
     width: calc(100% - 48px);
   }
+
+  .hero-copy {
+    padding-right: 260px;
+  }
+
+  .hero-profile {
+    right: 24px;
+    width: 220px;
+    height: 340px;
+  }
 }
 
 @media (max-width: 620px) {
@@ -1295,6 +1323,14 @@ p {
     width: calc(100% - 36px);
   }
 
+  .hero-copy {
+    padding-right: 0;
+  }
+
+  .hero-profile {
+    display: none;
+  }
+
   .hero h1 {
     font-size: clamp(48px, 12vw, 70px);
   }
@@ -1323,7 +1359,20 @@ p {
   }
 
   .hero-controls {
-    margin-top: 35px;
+    bottom: 24px;
+  }
+
+  .hero-arrow-prev {
+    left: 12px;
+  }
+
+  .hero-arrow-next {
+    right: 12px;
+  }
+
+  .hero-arrow {
+    width: 36px;
+    height: 36px;
   }
 
   .about-section,
@@ -1465,27 +1514,34 @@ p {
   border-top: 1px solid var(--line);
 }
 
-/* Main about layout */
+/* About content spans the full section; the profile video was removed. */
 .about-layout {
   display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 60px;
+  grid-template-columns: 1fr;
   align-items: start;
 }
 
-/* Profile image */
-.about-profile {
-  width: 100%;
-  max-width: 420px;
+/* Profile photo on the right side of the hero */
+.hero-profile {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: max(32px, calc((100vw - 1160px) / 2));
+  transform: translateY(-50%);
+  width: clamp(230px, 25vw, 350px);
+  height: min(440px, 62%);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
 }
 
-.profile-image {
+.hero-profile img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
   object-position: center;
-  border-radius: 6px;
 }
 
 /* Right-side content */
@@ -1590,10 +1646,6 @@ p {
     gap: 40px;
   }
 
-  .about-profile {
-    max-width: 350px;
-  }
-
   .about-main .about-content {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -1609,10 +1661,6 @@ p {
 
   .about-layout {
     gap: 30px;
-  }
-
-  .about-profile {
-    max-width: 100%;
   }
 
   .about-main {
@@ -1920,4 +1968,5 @@ p {
   }
 
 }
+
 
